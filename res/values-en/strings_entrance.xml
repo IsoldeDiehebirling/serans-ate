@@ -1,0 +1,10 @@
+<resources>
+    <string name="entrance_analyze">Analyze current screen</string>
+    <string name="entrance_captions">Live captions</string>
+    <string name="entrance_audio">Read device audio</string>
+    <string name="entrance_open_app">Open SERANS-ATE</string>
+    <string name="entrance_remove">Remove floating shortcut</string>
+    <string name="entrance_menu">Privacy shortcut menu</string>
+    <string name="entrance_accessibility">Privacy ball. Double-tap to expand. Accessibility actions can analyze the screen or open the menu.</string>
+    <string name="entrance_notifications_disabled">Allow SERANS-ATE notifications to use the notification shortcut.</string>
+</resources>

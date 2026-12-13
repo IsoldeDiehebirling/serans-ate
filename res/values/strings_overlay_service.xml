@@ -1,0 +1,10 @@
+<resources>
+    <string name="overlay_service_channel">隐私小窗</string>
+    <string name="overlay_service_message">小窗服务正在运行。</string>
+    <string name="overlay_service_close">关闭小窗</string>
+    <string name="overlay_service_permission">悬浮窗权限已撤销，小窗已关闭。</string>
+    <string name="overlay_service_failed">系统暂时无法显示悬浮窗。</string>
+    <string name="overlay_service_session_unavailable">请先使用所选后端启动严格小窗会话。</string>
+    <string name="overlay_entrance_media_unavailable">请先打开 SERANS-ATE，回到要分析的应用后再使用悬浮入口。</string>
+    <string name="overlay_entrance_audio_permission">请先在 SERANS-ATE 中授予麦克风权限，再从悬浮入口使用听音或字幕。</string>
+</resources>

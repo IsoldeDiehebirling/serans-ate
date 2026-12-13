@@ -1,0 +1,5 @@
+<resources>
+    <string name="analysis_job_unavailable">分析无法启动，请重试。</string>
+    <string name="analysis_job_cancelled">已取消本次分析。</string>
+    <string name="analysis_job_empty">分析服务没有返回可显示的内容。</string>
+</resources>

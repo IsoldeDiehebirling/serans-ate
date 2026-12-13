@@ -1,0 +1,7 @@
+<resources>
+    <color name="serans_launch_ground">#221C17</color>
+    <color name="serans_launch_ivory">#F4DEC3</color>
+    <color name="serans_launch_copper">#D8A56D</color>
+    <color name="serans_launch_mint">#A8D5C4</color>
+    <string name="serans_launch_wordmark" translatable="false">SERANS-ATE</string>
+</resources>

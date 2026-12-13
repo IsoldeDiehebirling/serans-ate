@@ -1,0 +1,34 @@
+<resources>
+    <string name="capture_obscured">More than two-thirds of the shared frame is nearly black. Android may be obscuring it. Try again on a clearly visible screen.</string>
+    <string name="capture_not_active">Authorize screen analysis from the main screen first.</string>
+    <string name="capture_audio_no_projection">Authorize screen analysis on the main screen first.</string>
+    <string name="capture_audio_no_permission">Microphone permission is required to read device audio.</string>
+    <string name="capture_audio_busy">Already reading device audio. Wait a moment.</string>
+    <string name="capture_audio_stopped">Screen analysis authorization ended, so audio capture stopped.</string>
+    <string name="capture_audio_no_sound">No audio was captured. Check that your device is playing audio.</string>
+    <string name="capture_audio_failed">Could not read device audio. Try again in a moment.</string>
+    <string name="capture_subtitle_running">Live captions are reading audio. Stop live captions first.</string>
+    <string name="capture_screen_busy">Already reading the screen. Wait a moment.</string>
+    <string name="capture_timeout">No screen frame arrived. Try again in a moment.</string>
+    <string name="capture_cancelled">Screen capture was canceled.</string>
+    <string name="capture_start_failed">Screen analysis could not start. Authorize screen sharing again.</string>
+    <string name="capture_enable_failed">Could not enable screen analysis. Complete the Android permission prompt again.</string>
+    <string name="capture_size_changed">The screen size changed. Start a new analysis.</string>
+    <string name="capture_frame_busy">The screen is already being read. Try again in a moment.</string>
+    <string name="capture_frame_unavailable">Could not read the current screen.</string>
+    <string name="capture_frame_unreadable">Could not process the captured frame.</string>
+    <string name="capture_channel_name">Screen analysis</string>
+    <string name="capture_notification_message">Analyze the screen, read audio, or start live captions.</string>
+    <string name="capture_notification_stop">End screen sharing</string>
+    <string name="capture_root_missing">Root was not found. Switch to Android screen sharing in Screen Analysis.</string>
+    <string name="capture_root_interrupted">Root screen capture was interrupted.</string>
+    <string name="capture_root_start_failed">Could not start Root screen capture. Check Root access on this device.</string>
+    <string name="capture_root_frame_too_large">The capture is too large. Use Android screen sharing.</string>
+    <string name="capture_root_shell_unavailable">This Root manager cannot capture as the Android shell. Use Android screen sharing.</string>
+    <string name="capture_root_frame_rejected">Android did not provide this screen. Switch to a screen that allows screenshots, then try again.</string>
+    <string name="capture_root_failed">Root capture failed. Check access in your Root manager or use Android screen sharing.</string>
+    <string name="capture_root_timeout">Root capture timed out. Confirm the Root manager granted access, then try again.</string>
+    <string name="capture_root_frame_unavailable">Root capture did not return a usable image.</string>
+    <string name="capture_root_decode_failed">Could not decode the Root capture.</string>
+    <string name="capture_root_encode_failed">Could not encode the Root capture.</string>
+</resources>

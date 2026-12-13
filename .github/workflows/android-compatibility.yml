@@ -1,0 +1,122 @@
+name: Android compatibility
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-compatibility-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Host regression and QA build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: '22'
+      - name: Run host regression checks
+        shell: bash
+        run: |
+          python3 tests/check_all.py
+          node --check assets/web/serans.js
+          node --check assets/web/settings-hub.js
+          node --test tests/android_compat_smoke.test.cjs
+      - name: Install the Android build toolchain
+        shell: bash
+        run: sdkmanager 'platform-tools' 'platforms;android-34' 'build-tools;34.0.0'
+      - name: Build a pair of isolated QA APKs
+        shell: bash
+        run: |
+          export SERANS_STORE_PASS="$(openssl rand -hex 24)"
+          key="$RUNNER_TEMP/serans-ci-signing.p12"
+          keytool -genkeypair -storetype PKCS12 -keystore "$key" -alias serans-ci \
+            -storepass:env SERANS_STORE_PASS -keyalg RSA -keysize 2048 \
+            -validity 2 -dname 'CN=SERANS-ATE isolated CI'
+          mkdir -p build/ci-apks
+          pwsh -NoProfile -File ./build.ps1 -Ci -Keystore "$key" -KeystoreAlias serans-ci \
+            -PythonPath python3 -VersionCode 1 -VersionName 0.0.1-ci
+          cp build/serans-ate-ci.apk build/ci-apks/base.apk
+          pwsh -NoProfile -File ./build.ps1 -Ci -Keystore "$key" -KeystoreAlias serans-ci \
+            -PythonPath python3 -VersionCode 2 -VersionName 0.0.2-ci
+          cp build/serans-ate-ci.apk build/ci-apks/upgrade.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: isolated-android-qa-apks
+          path: build/ci-apks/*.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  emulator:
+    name: Android API ${{ matrix.api }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [31, 33, 34, 35]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: isolated-android-qa-apks
+          path: build/ci-apks
+      - name: Install package inspection tools
+        shell: bash
+        run: |
+          mkdir -p ci-evidence
+          sdkmanager 'platform-tools' 'build-tools;34.0.0'
+      - name: Enable access to KVM
+        shell: bash
+        run: |
+          printf '%s\n' 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-android-kvm.rules > /dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle
+          test -w /dev/kvm
+      - name: Cold launch and install-in-place smoke test
+        uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: default
+          arch: x86_64
+          emulator-port: 5554
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: >-
+            node tests/android_compat_smoke.cjs
+            --sdk "$ANDROID_HOME" --serial emulator-5554 --api ${{ matrix.api }}
+            --apk build/ci-apks/base.apk --upgrade-apk build/ci-apks/upgrade.apk
+            --evidence ci-evidence/android.json
+      - name: Save device evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: compatibility-api-${{ matrix.api }}
+          path: ci-evidence/
+          if-no-files-found: warn
+          retention-days: 14

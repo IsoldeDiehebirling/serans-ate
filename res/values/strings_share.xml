@@ -1,0 +1,12 @@
+<resources>
+    <string name="share_result">分享</string>
+    <string name="share_dsh_go">发送到 DSH Go</string>
+    <string name="share_privacy_message">将把这段已脱敏内容交给所选应用</string>
+    <string name="share_skip_notice">不再提示</string>
+    <string name="share_result_unavailable">无法读取要分享的结果，请重试。</string>
+    <string name="share_launch_failed">无法打开系统分享，请重试。</string>
+    <string name="share_dsh_go_failed">无法发送到 DSH Go，请确认它已启用并能接收文本。</string>
+    <string name="share_unknown_app">未知应用</string>
+    <string name="share_unknown_page">未知页面</string>
+    <string name="share_truncated">（内容过长已截断）</string>
+</resources>

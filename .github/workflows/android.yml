@@ -1,0 +1,71 @@
+name: Android signed APKs
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify X and release
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android 34 and Build Tools
+        shell: pwsh
+        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+      - name: Build, sign, verify, and hash the APKs
+        shell: pwsh
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          X_KEYSTORE_B64: ${{ secrets.X_KEYSTORE_B64 }}
+          X_KEYSTORE_PASSWORD: ${{ secrets.X_KEYSTORE_PASSWORD }}
+          X_KEY_PASSWORD: ${{ secrets.X_KEY_PASSWORD }}
+          X_KEY_ALIAS: ${{ secrets.X_KEY_ALIAS }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $releaseKey = Join-Path $env:RUNNER_TEMP 'serans-release.jks'
+          $xKey = Join-Path $env:RUNNER_TEMP 'probe.jks'
+          try {
+            $keys = [ordered]@{ ANDROID_KEYSTORE_B64 = $releaseKey; X_KEYSTORE_B64 = $xKey }
+            foreach ($name in $keys.Keys) {
+              $value = [Environment]::GetEnvironmentVariable($name)
+              if ([string]::IsNullOrWhiteSpace($value)) { throw "Missing secret $name." }
+              try {
+                $decoded = [Convert]::FromBase64String($value)
+              } catch [FormatException] {
+                throw "Secret $name must contain base64-encoded keystore bytes."
+              }
+              [IO.File]::WriteAllBytes($keys[$name], $decoded)
+              [Environment]::SetEnvironmentVariable($name, $null)
+            }
+            ./ci/build-local.ps1 -ReleaseKeystore $releaseKey -XKeystore $xKey
+          } finally {
+            foreach ($path in @($releaseKey, $xKey)) {
+              if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serans-ate-signed-apks
+          if-no-files-found: error
+          path: |
+            dist/serans-ate-x.apk
+            dist/serans-ate.apk
+            dist/SHA256SUMS.txt

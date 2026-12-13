@@ -1,0 +1,27 @@
+<resources>
+    <string name="account_balance_unsupported">当前服务未接入余额查询。</string>
+    <string name="deepseek_key_required">请先保存 DeepSeek API 密钥。</string>
+    <string name="deepseek_key_invalid">请检查保存的 DeepSeek API 密钥。</string>
+    <string name="account_balance_key_rejected">DeepSeek 未接受此 API 密钥，请检查设置。</string>
+    <string name="account_balance_unavailable">DeepSeek 暂时无法返回余额，请稍后重试。</string>
+    <string name="account_balance_timeout">查询余额超时，请稍后重试。</string>
+    <string name="account_balance_tls">无法验证 DeepSeek 余额接口的 HTTPS 连接。</string>
+    <string name="account_balance_read_failed">DeepSeek 返回的余额数据无法读取。</string>
+    <string name="account_balance_connection">无法连接 DeepSeek 余额接口，请检查网络后重试。</string>
+    <string name="deepseek_search_unsupported">当前服务未接入 DeepSeek 联网搜索。</string>
+    <string name="deepseek_search_length">搜索词需要有 1 至 128 个字符。</string>
+    <string name="deepseek_search_timeout">联网搜索超时，请稍后重试。</string>
+    <string name="deepseek_search_tls">无法验证 DeepSeek 搜索接口的 HTTPS 连接。</string>
+    <string name="deepseek_search_format">DeepSeek 返回的搜索结果格式无法读取。</string>
+    <string name="deepseek_search_connection">无法连接 DeepSeek 搜索接口，请检查网络。</string>
+    <string name="deepseek_search_large">搜索结果超出可读取的大小。</string>
+    <string name="deepseek_search_key_rejected">DeepSeek 搜索未接受当前 API 密钥，请检查权限和设置。</string>
+    <string name="deepseek_search_no_balance">DeepSeek 账户余额不足，暂时无法联网搜索。</string>
+    <string name="deepseek_search_rate_limit">DeepSeek 搜索请求过多，请稍后重试。</string>
+    <string name="deepseek_search_http_failed">DeepSeek 搜索暂时未能完成（%1$d）。</string>
+    <string name="history_source_screen">屏幕分析</string>
+    <string name="history_source_window_image">小窗识图</string>
+    <string name="history_source_audio">听音分析</string>
+    <string name="history_source_question">文字问答</string>
+    <string name="history_key_redacted">[已隐藏密钥]</string>
+</resources>

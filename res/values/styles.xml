@@ -1,0 +1,39 @@
+<resources>
+    <style name="UiTreeSearchTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <style name="FollowUpTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="IsoldeTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#734622</item>
+        <item name="android:colorControlActivated">#734622</item>
+        <item name="android:colorBackground">#EEE8DF</item>
+        <item name="android:windowBackground">#EEE8DF</item>
+        <item name="android:statusBarColor">#EEE8DF</item>
+        <item name="android:navigationBarColor">#EEE8DF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">#EEE8DF</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="android:textColorPrimary">#281F18</item>
+        <item name="android:textColorSecondary">#654F40</item>
+    </style>
+    <style name="SeransLaunchTheme" parent="IsoldeTheme">
+        <item name="android:windowBackground">@color/serans_launch_ground</item>
+        <item name="android:statusBarColor">@color/serans_launch_ground</item>
+        <item name="android:navigationBarColor">@color/serans_launch_ground</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/serans_launch_ground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/serans_launch_seed</item>
+    </style>
+</resources>

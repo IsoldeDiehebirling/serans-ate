@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>serans-ate</title>
+  <link rel="stylesheet" href="serans.css">
+  <link rel="stylesheet" href="console.css">
+  <link rel="stylesheet" href="side-console.css">
+  <link rel="stylesheet" href="history-settings.css">
+  <link rel="stylesheet" href="chat-home.css">
+  <link rel="stylesheet" href="settings-hub.css">
+  <script src="dsh-motion.js" defer></script>
+  <script src="dsh-drawer.js" defer></script>
+  <script src="dsh-history-groups.js" defer></script>
+  <script src="settings-hub.js" defer></script>
+  <script src="responsible-use.js" defer></script>
+  <script src="serans.js" defer></script>
+</head>
+<body data-theme="night">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><rect x="12" y="8.5" width="5" height="5" rx="1"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v3m11-5h3a2 2 0 0 1 2 2v3M4 15v3a2 2 0 0 0 2 2h3m11-5v3a2 2 0 0 1-2 2h-3M7 12h10"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.4 1.4 0 0 1 1-2.3H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><path d="M7.5 12h.01M10 7.5h.01M15 7.5h.01M18 11h.01" stroke-width="2.6"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.5 4h5l.5 2.1 1.5.9 2.1-.6 2.5 4.2-1.6 1.5v1.8l1.6 1.5-2.5 4.2-2.1-.6-1.5.9-.5 2.1h-5l-.5-2.1-1.5-.9-2.1.6-2.5-4.2 1.6-1.5v-1.8l-1.6-1.5 2.5-4.2 2.1.6 1.5-.9z" transform="translate(1 0) scale(.92)"/><circle cx="12" cy="12" r="2.7"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 7.6-7.6 2.5 2.5m-5-.1 2.5 2.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.5 3.2 7.8 7.5 9.8 4.3-2 7.5-5.3 7.5-9.8V6L12 3z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.7 15.2A8 8 0 0 1 8.8 4.3 8.2 8.2 0 1 0 19.7 15.2z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol>
+      <symbol id="i-ate-brand" viewBox="24 27 61 57">
+        <path d="M29 55V41a8 8 0 0 1 8-8h25a8 8 0 0 1 8 8" fill="none" stroke="#CF986E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M45 42h26a9 9 0 0 1 9 9v11a9 9 0 0 1-9 9H57l-8 7v-7h-4a9 9 0 0 1-9-9V51a9 9 0 0 1 9-9z" fill="#EDB780" stroke="none"/>
+        <path d="M47 52h21M47 61h12" fill="none" stroke="#3D291E" stroke-width="2.7" stroke-linecap="round"/>
+        <circle cx="69" cy="61" r="3" fill="#2F6252" stroke="none"/>
+      </symbol>
+      <symbol id="i-compose" viewBox="0 0 24 24"><path d="M12 5H5v14h14v-7m-9 3 1-4 7-7 3 3-7 7-4 1Z"/></symbol>
+      <symbol id="i-threads" viewBox="0 0 24 24"><path d="M20 5H4v10h4v4l4-4h8zM8 8h8M8 11h6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M5.7 9h.8m-.8 3h.8"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-mark" viewBox="0 0 24 24"><path d="M4 9V5h4m12 4V5h-4M4 15v4h4m12-4v4h-4M8 12h8"/><circle cx="12" cy="12" r="2.4"/></symbol>
+      <symbol id="i-captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M6.5 12.5h3m3 0h5m-11 3h6m3 0h2"/></symbol>
+      <symbol id="i-chat-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-chat-mode" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" class="chat-mode-knob"/><circle cx="15" cy="17" r="2.5" class="chat-mode-knob"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 19V6a2 2 0 0 1 2-2h4l2.3 2.5h6.7a2 2 0 0 1 2 2V10m-17 9 3.2-8.1a1.5 1.5 0 0 1 1.4-.9h11.8a1 1 0 0 1 .9 1.4l-2.7 6.7a1.5 1.5 0 0 1-1.4.9H3.5Z"/></symbol>
+      <symbol id="i-audio-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+      <symbol id="i-usage-bars" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-6h4v6m1 0V9h4v11m1 0V4h4v16"/></symbol>
+      <symbol id="i-send-up" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-quick" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 5v14m2.8-10h.8m-.8 3h.8"/></symbol>
+    </defs>
+  </svg>
+  <div class="app">
+    <div class="workspace" id="workspace">
+    <header class="topbar">
+      <div class="top-identity">
+        <button class="icon-button" id="drawerTrigger" type="button" aria-controls="sideDrawer" aria-expanded="false" aria-label="打开侧栏" data-en-label="Open sidebar"><svg aria-hidden="true"><use href="#i-chat-menu"/></svg></button>
+        <div class="wordmark">
+          <span class="wordmark-text">serans-ate</span>
+          <span class="title-division"></span>
+          <span id="currentSection">新对话</span>
+          <span class="chat-local"><span data-en="On device">本机</span></span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chat-model" id="homeModels" type="button" aria-haspopup="dialog" aria-controls="modelsSheet" aria-label="选择模型" data-en-label="Choose model"><span id="homeModelLabel">选择模型</span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+        <button class="icon-button" id="themeQuick" type="button" aria-label="切换主题" data-en-label="Switch theme"><svg aria-hidden="true"><use id="themeQuickIcon" href="#i-moon"/></svg></button>
+        <button class="icon-button" id="quickTrigger" type="button" aria-controls="quickDrawer" aria-expanded="false" aria-label="打开快捷入口" data-en-label="Open shortcuts"><svg aria-hidden="true"><use href="#i-quick"/></svg></button>
+      </div>
+    </header>
+
+    <main class="main-shell" id="main">
+      <section class="panel crash-notice" id="crashNotice" hidden aria-labelledby="crashNoticeTitle">
+        <div class="panel-heading"><h2 id="crashNoticeTitle" data-en="The last crash was recorded">上次崩溃已记录</h2></div>
+        <div class="button-row">
+          <button class="button secondary" id="crashNoticeOpen" type="button" data-en="View">查看</button>
+          <button class="button quiet" id="crashNoticeDismiss" type="button" data-en="Dismiss notice">关闭提示</button>
+        </div>
+      </section>
+      <section class="page" id="page-window" aria-labelledby="privacyTitle" hidden>
+        <div class="page-heading home-heading">
+          <h1 id="privacyTitle" tabindex="-1" data-en="Window">小窗</h1>
+        </div>
+        <section class="window-section" aria-labelledby="windowStatusTitle">
+          <div class="panel-heading"><h2 id="windowStatusTitle" data-en="Status">状态</h2></div>
+        <section class="panel root-window-guide" id="rootWindowGuide" aria-labelledby="rootWindowGuideTitle" hidden>
+          <div class="panel-heading"><h2 id="rootWindowGuideTitle">先在 Magisk 授权</h2></div>
+          <p class="field-help" id="rootWindowGuideStatus" role="status"></p>
+          <p class="field-help" id="rootWindowManualLaunch" data-en="Open the root manager installed on your phone from the launcher." hidden>请从手机桌面手动打开已安装的 Root 管理器。</p>
+          <ol class="root-window-steps">
+            <li data-en="Open your root manager. In Magisk, choose Superuser and then tap +.">打开 Root 管理器。使用 Magisk 时，进入「超级用户」，点「＋」。</li>
+            <li data-en="Select serans-ate and allow superuser access.">选择「serans-ate」并允许超级用户权限。</li>
+            <li id="rootWindowNextStep">回到此页，再点一次「打开小窗」。</li>
+          </ol>
+          <div class="button-row"><button class="button secondary" id="rootManagerAction" type="button" data-en="Open Magisk">打开 Magisk</button></div>
+        </section>
+        <div class="scope" id="windowScope" data-state="idle">
+          <div class="scope-header"><span data-en="Window status">小窗状态</span><span class="status-chip" id="windowState" data-state="idle">小窗未开启</span></div>
+          <svg class="scope-drawing" viewBox="0 0 396 218" aria-hidden="true" fill="none">
+            <path class="scope-guides" d="M198 6v205M13 106h370M42 37v142m312-142v142M42 37h312M42 179h312" stroke-dasharray="3 6"/>
+            <path class="scope-registration" d="M33 37h18m-9-9v18m303-9h18m-9-9v18M33 179h18m-9-9v18m303-9h18m-9-9v18"/>
+            <path class="scope-outline" d="m64 108 148-59 119 51-147 63L64 108Z"/>
+            <path class="scope-shadow" d="m64 108 120 55 147-63v14l-147 65-120-56v-15Z"/>
+            <path class="scope-window" d="m92 93 121-48 92 39-122 51-91-42Z"/>
+            <path class="scope-window-edge" d="m92 93 91 42 122-51v7l-122 52-91-41v-9Z"/>
+            <path class="scope-registration" d="m124 92 90-36 68 29m-122 15 27-11m-16 16 48-20m-38 25 26-11"/>
+            <path class="scope-signal" d="m215 105 23-10 23 10-23 10-23-10Z"/>
+            <path class="scope-signal" d="M238 114v14m23-24v10l-23 11-23-11v-10"/>
+            <circle class="scope-node" cx="64" cy="108" r="3"/><circle class="scope-node" cx="331" cy="100" r="3"/><circle class="scope-node" cx="198" cy="37" r="2.5"/><circle class="scope-node" cx="198" cy="179" r="2.5"/>
+          </svg>
+          <button class="scope-action" id="openWindowBtn" type="button"><svg aria-hidden="true"><use href="#i-window"/></svg><span id="windowActionText">打开小窗</span><svg class="scope-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="inline-state" id="homeStatus" role="status" hidden></p>
+        <dl class="status-list window-permission">
+          <div><dt data-en="Floating window permission">悬浮窗权限</dt><dd id="windowPermission">—</dd></div>
+        </dl>
+        <section class="status-board" aria-labelledby="statusTitle">
+          <h2 id="statusTitle" data-en="Capture sessions">采集会话</h2>
+          <dl class="status-list">
+            <div><dt><svg aria-hidden="true"><use href="#i-scan"/></svg><span data-en="Screen sharing">屏幕共享</span></dt><dd id="statProjection">未授权</dd></div>
+            <div><dt><svg aria-hidden="true"><use href="#i-captions"/></svg><span data-en="Live captions">实时字幕</span></dt><dd id="statSubtitles">未开启</dd></div>
+          </dl>
+        </section>
+        <details class="panel window-details" id="strictBackendDetails">
+          <summary id="privacyBackendsTitle"><span data-en="Strict window backend">严格小窗后端</span><small class="field-help" id="windowBackendSummary" role="status"></small></summary>
+          <p class="field-help" data-en="Switching closes the current window and disconnects its backend.">切换会关闭当前小窗，并断开原后端。</p>
+        <fieldset class="privacy-backend-options" aria-labelledby="privacyBackendsTitle">
+          <label class="privacy-backend-option">
+            <input type="radio" name="strictPrivacyBackend" value="wireless" checked>
+            <span class="privacy-backend-copy">
+              <span class="privacy-backend-heading"><strong data-en="Built-in wireless debugging">内置无线调试</strong><small data-en="Default">默认</small></span>
+              <span class="field-help" data-en="Enable Android wireless debugging and enter the six-digit pairing code. Pair again after reboot.">开启系统「无线调试」，输入六位配对码。手机重启后重新配对。</span>
+              <span class="status-chip" id="backendWirelessStatus">未检查</span>
+            </span>
+          </label>
+          <label class="privacy-backend-option">
+            <input type="radio" name="strictPrivacyBackend" value="root">
+            <span class="privacy-backend-copy">
+              <span class="privacy-backend-heading"><strong>Root</strong></span>
+              <span class="field-help" data-en="Requires a rooted phone and a root-manager grant. The grant can persist after reboot.">需要已 Root 的手机和管理器授权。授权保留时，重启后可直接使用。</span>
+              <span class="status-chip" id="backendRootStatus">未检查</span>
+            </span>
+          </label>
+          <label class="privacy-backend-option">
+            <input type="radio" name="strictPrivacyBackend" value="shizuku">
+            <span class="privacy-backend-copy">
+              <span class="privacy-backend-heading"><strong>Shizuku</strong></span>
+              <span class="field-help" data-en="Install and start Shizuku separately, then grant SERANS-ATE access. Restart Shizuku after reboot.">需要另装并启动 Shizuku，再授权 serans-ate。手机重启后重新启动 Shizuku 服务。</span>
+              <span class="status-chip" id="backendShizukuStatus">未检查</span>
+            </span>
+          </label>
+        </fieldset>
+        <div class="backend-actions">
+          <p class="field-help" id="backendRootManual" data-en="Open your root manager and grant access to serans-ate." hidden>请在已安装的 Root 管理器中为 serans-ate 授权。</p>
+          <p class="field-help" id="backendShizukuGrant" data-en="Open the strict window above to request Shizuku permission." hidden>在上方打开严格小窗，即可请求 Shizuku 授权。</p>
+          <div class="button-row">
+            <button class="button secondary" type="button" data-wireless-pair id="backendPairAction">配对</button>
+            <button class="button secondary" type="button" id="backendMagiskAction" data-en="Open Magisk" hidden>打开 Magisk</button>
+            <button class="button secondary" type="button" id="backendShizukuAction" data-en="Open Shizuku" hidden>打开 Shizuku</button>
+            <button class="button quiet" type="button" id="backendRefreshAction" data-en="Refresh status">刷新状态</button>
+          </div>
+        </div>
+        </details>
+        <p class="field-help" id="windowBackendFailure" role="status" data-state="error" hidden></p>
+        <details class="panel window-details" id="windowCompatibilityDetails">
+          <summary id="backendCompatibilityTitle" data-en="Compatibility window">兼容小窗</summary>
+          <p class="field-help" data-en="Uses Android capture protection. It may block screenshots or leave black areas in recordings.">使用 Android 截图保护，可能阻止截屏或在录屏中留下黑块。</p>
+          <button class="row" type="button" id="compatibilityWindow" role="switch" aria-checked="false"><span class="row-copy" data-en="Window compatibility mode">小窗兼容模式</span><span class="switch" aria-hidden="true"></span></button>
+          <div class="button-row">
+            <button class="button secondary" id="backendCompatibilityAction" type="button" data-compatibility-open data-en="Open compatibility window">打开兼容小窗</button>
+          </div>
+        </details>
+        </section>
+        <section class="window-section" aria-labelledby="windowAppearanceTitle">
+          <div class="panel-heading"><h2 id="windowAppearanceTitle" tabindex="-1" data-en="Appearance">外观</h2></div>
+        <div class="panel">
+          <div class="panel-heading"><h2 data-en="Preview">小窗预览</h2></div>
+          <div class="preview-stage">
+            <button class="window-preview" id="appearanceToggle" type="button" aria-label="切换小窗形态预览" data-en-label="Cycle through window previews" data-form="ball" aria-expanded="false" data-color-index="0" data-corners="true" data-highlight="true">
+              <span class="preview-bar" aria-hidden="true"><span class="preview-dot"></span><span class="preview-pill-label" data-en="Protected">保护中</span><span class="preview-card-label" data-en="Analysis result">分析结果</span></span>
+              <span class="preview-body" hidden aria-hidden="true" data-en="Rain continues on the platform. Lights reflect in the puddles.">站台仍在下雨。远处的灯光倒映在积水里。</span>
+              <span class="preview-actions" hidden aria-hidden="true"><span data-en="Copy">复制</span><span data-en="Ask again">再问</span><span>⋯</span></span>
+            </button>
+          </div>
+          <div class="field">
+            <span class="field-label" id="paletteLabel" data-en="Color">配色</span>
+            <div class="palette" role="group" aria-labelledby="paletteLabel">
+              <button type="button" class="swatch" data-color="0" aria-pressed="true"><i></i><span data-en="Mist violet">雾紫</span></button>
+              <button type="button" class="swatch" data-color="1" aria-pressed="false"><i></i><span data-en="Jade green">青绿</span></button>
+              <button type="button" class="swatch" data-color="2" aria-pressed="false"><i></i><span data-en="Mist blue">雾蓝</span></button>
+              <button type="button" class="swatch" data-color="3" aria-pressed="false"><i></i><span data-en="Warm brown">暖棕</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="range-row"><label for="opacityRange" data-en="Opacity">不透明度</label><output id="opacityValue" for="opacityRange">100%</output></div>
+            <input id="opacityRange" type="range" min="25" max="100" value="100">
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><h2 data-en="Window details">边框与显示</h2></div>
+          <div class="row-group">
+            <button class="row" type="button" role="switch" aria-checked="true" data-setting="roundCorners"><span class="row-copy"><span class="row-title" data-en="Rounded corners">圆角边框</span><span class="row-note" data-en="Applies to the expanded window.">应用于展开的小窗。</span></span><span class="switch" aria-hidden="true"></span></button>
+            <button class="row" type="button" role="switch" aria-checked="true" data-setting="edgeHighlight"><span class="row-copy"><span class="row-title" data-en="Edge highlight">边缘高光</span></span><span class="switch" aria-hidden="true"></span></button>
+            <button class="row" type="button" role="switch" aria-checked="false" data-setting="lowDisturb"><span class="row-copy"><span class="row-title" data-en="Low-distraction mode">低干扰模式</span><span class="row-note" data-en="Switch the window opacity between 70% and 100%.">在 70% 与 100% 不透明度之间切换。</span></span><span class="switch" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        </section>
+        <section class="window-section" aria-labelledby="windowBehaviorTitle">
+          <div class="panel-heading"><h2 id="windowBehaviorTitle" data-en="Behavior">行为</h2></div>
+          <details class="panel window-details" id="windowEntrance">
+            <summary id="windowEntranceTitle" data-en="Floating window shortcut">悬浮入口</summary>
+            <p class="inline-state" id="windowEntranceFallback" role="status" hidden></p>
+            <div id="windowEntranceOptions"></div>
+          </details>
+          <div class="panel">
+            <label class="field-label" for="structureDefault" data-en="Default action in the window’s structure view">小窗结构视图默认动作</label>
+            <select id="structureDefault">
+              <option value="browse" data-en="Browse nodes">浏览节点</option>
+              <option value="search" data-en="Search node text">搜索节点文字</option>
+            </select>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-analysis" aria-labelledby="analysisTitle" hidden>
+        <div class="page-heading">
+          <button class="text-back" id="analysisBack" type="button"><svg aria-hidden="true"><use href="#i-back"/></svg><span id="analysisBackLabel">设置</span></button>
+          <h1 id="analysisTitle" tabindex="-1" data-en="Screen analysis">屏幕分析</h1>
+          <p data-en="Send the current frame to the model you configure.">将当前画面发送到你配置的模型。</p>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><h2 data-en="Current screen">当前画面</h2></div>
+          <div class="field">
+            <label for="screenCaptureBackend" data-en="Screen capture method">屏幕采集方式</label>
+            <select id="screenCaptureBackend" aria-describedby="screenCaptureBackendHelp">
+              <option value="projection" data-en="Android screen sharing (MediaProjection)">Android 屏幕共享（MediaProjection）</option>
+              <option value="root" data-en="Root screen capture">Root 屏幕采集</option>
+            </select>
+            <p class="field-help" id="screenCaptureBackendHelp">默认方式，使用 Android 的屏幕共享会话读取画面。</p>
+          </div>
+          <section class="field screen-root-controls" id="screenRootControls" aria-labelledby="screenRootTitle" hidden>
+            <div class="panel-heading">
+              <h3 class="field-label" id="screenRootTitle" data-en="Root access">Root 授权</h3>
+              <span class="status-chip" id="screenRootStatus" role="status">未检测</span>
+            </div>
+            <p class="field-help" id="screenRootGrantHelp" hidden></p>
+            <div class="button-row">
+              <button class="button secondary" id="screenRootMagiskAction" type="button" data-en="Open Magisk" disabled>打开 Magisk</button>
+              <button class="button secondary" id="screenRootKernelSuNextAction" type="button" data-en="Open KernelSU Next" disabled>打开 KernelSU Next</button>
+              <button class="button secondary" id="screenRootRefreshAction" type="button" data-en="Check access">检测授权</button>
+            </div>
+            <button class="row" id="screenRootNotification" type="button" role="switch" aria-checked="false"
+                    aria-labelledby="screenRootNotificationLabel" aria-describedby="screenRootNotificationHelp" disabled>
+              <span class="row-copy"><span class="row-title" id="screenRootNotificationLabel" data-en="Show Root use notifications">显示 Root 使用提示</span><span class="row-note" id="screenRootNotificationHelp"></span></span>
+              <span class="switch" aria-hidden="true"></span>
+            </button>
+            <p class="inline-state" id="screenRootNotice" role="status" data-state="error" hidden></p>
+          </section>
+          <button class="row" id="imageStructure" type="button" role="switch" aria-checked="true" aria-labelledby="imageStructureLabel">
+            <span class="row-copy"><span class="row-title" id="imageStructureLabel" data-en="Include page structure when analyzing images">识图时附带页面结构</span></span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+          <div class="field analysis-question"><label for="analysisQuestion" data-en="Question (optional)">问题（选填）</label><textarea id="analysisQuestion" rows="2" maxlength="2000" placeholder="例如：图中这道题怎么解？" data-en-placeholder="For example: How do I solve the problem on screen?"></textarea></div>
+          <div class="button-row">
+            <button type="button" class="button primary" id="analyzeNow">开始分析</button>
+          </div>
+          <p class="inline-state" id="statusText" role="status" hidden></p>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><h2 data-en="Android screen sharing">Android 屏幕共享</h2><span class="status-chip" id="projectionState">未授权</span></div>
+          <p class="field-help" data-en="Audio search and live captions require an active screen-sharing session.">听音搜索和实时字幕需要保持屏幕共享。</p>
+          <div class="button-row"><button type="button" class="button secondary" id="projectionAction">授权屏幕共享</button></div>
+          <p class="inline-state" id="projectionNotice" role="status" hidden></p>
+        </div>
+        <div class="panel result-card" id="resultCard" hidden>
+          <div class="panel-heading"><h2 id="resultTitle">分析结果</h2><span class="status-chip" id="resultState"></span></div>
+          <p class="field-help" id="resultImageMode" hidden></p>
+          <div class="button-row" id="resultShareActions" hidden>
+            <button type="button" class="button secondary" id="shareAnalysis" data-en="Share">分享</button>
+            <button type="button" class="button secondary" id="sendAnalysisDshGo" data-en="Send to DSH Go" hidden>发送到 DSH Go</button>
+          </div>
+          <p class="result-text" id="resultText" tabindex="0"></p>
+          <button type="button" class="button secondary" id="analysisRetry" data-en="Retry analysis" hidden>重试分析</button>
+          <button type="button" class="row result-detail-toggle" id="resultDetailsToggle" aria-expanded="false" aria-controls="resultDetails"><span class="row-copy"><span class="row-title" data-en="Analysis details">分析详情</span></span><svg class="arrow-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div id="resultDetails" hidden><div><dl class="result-details"><dt id="resultReasonLabel" hidden></dt><dd id="resultReason" hidden></dd><dt data-en="Last analysis request">上次发起分析</dt><dd id="lastScan">—</dd><dt data-en="Analysis requests">分析请求次数</dt><dd id="analysisCount">0</dd></dl></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><h2 data-en="Model and audio">模型与音频</h2></div>
+          <div class="row-group">
+            <button type="button" class="row" id="modelOpen"><span class="action-icon"><svg aria-hidden="true"><use href="#i-key"/></svg></span><span class="row-copy"><span class="row-title" data-en="Model configuration">模型配置</span><span class="row-note" id="modelSummary">读取配置中</span></span><svg class="arrow-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <button type="button" class="row" id="subtitleAction" role="switch" aria-checked="false"><span class="action-icon"><svg aria-hidden="true"><use href="#i-captions"/></svg></span><span class="row-copy"><span class="row-title" data-en="Live captions">实时字幕</span><span class="row-note" data-en="Shown in the floating window">在小窗里显示字幕</span></span><span class="switch" aria-hidden="true"></span></button>
+          </div>
+          <section class="field" id="audioCapabilityControls" aria-labelledby="audioCapabilityTitle" hidden>
+            <div class="panel-heading">
+              <h3 class="field-label" id="audioCapabilityTitle" data-en="Playback audio capture">播放音频采集</h3>
+              <span class="status-chip" id="audioCapabilityStatus" role="status" aria-describedby="audioCapabilityHelp"></span>
+            </div>
+            <p class="field-help" id="audioCapabilityHelp"></p>
+            <button class="row" id="microphoneFallback" type="button" role="switch" aria-checked="false"
+                    aria-labelledby="microphoneFallbackLabel" aria-describedby="microphoneFallbackHelp" hidden>
+              <span class="row-copy">
+                <span class="row-title" id="microphoneFallbackLabel" data-en="Ask to use the microphone if audio search fails">听音失败时询问使用麦克风</span>
+                <span class="row-note" id="microphoneFallbackHelp" data-en="Confirm each recording in the Android app. Audio search can pick up nearby voices while the app is in the foreground. Live captions still use playback audio.">每次录音前都在 Android 应用中确认。听音仅在应用前台使用麦克风，可能录入周围人声。实时字幕仍使用播放音频。</span>
+              </span>
+              <span class="switch" aria-hidden="true"></span>
+            </button>
+            <p class="inline-state" id="microphoneRecording" role="status" hidden></p>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings" aria-labelledby="settingsTitle" hidden>
+        <div class="page-heading"><h1 id="settingsTitle" tabindex="-1" data-en="Settings">设置</h1></div>
+        <div class="account-overview">
+          <button class="account-entry" id="accountOpen" type="button" data-go="account">
+            <span class="account-icon"><svg aria-hidden="true"><use href="#i-key"/></svg></span>
+            <span class="account-copy"><span class="account-name" data-en="API account">API 账号</span><span class="account-state" id="accountState">密钥未设置</span></span>
+            <span class="account-usage"><strong class="token-value" id="accountTokenTotal">—</strong><small class="token-label" data-en="Local tokens">本机 Token</small></span>
+            <svg class="arrow-icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+        <div id="settingsHub"></div>
+        <div class="panel" id="settingsDisplayPanel">
+          <div class="field font-field"><div class="range-row"><label for="zoomSlider" data-en="Text size">文字大小</label><output id="zoomValue" for="zoomSlider">100%</output></div><input id="zoomSlider" type="range" min="80" max="200" step="5" value="100"><button class="button quiet" id="zoomReset" type="button" data-en="Restore default">恢复默认</button></div>
+        </div>
+        <div class="panel" id="settingsAboutPanel">
+          <div class="panel-heading"><h2 data-en="Installed version">已安装版本</h2><span class="row-value" id="aboutVersion">0.20.12</span></div>
+          <dl class="diagnostic-summary">
+            <dt data-en="Signing certificate SHA-256">签名证书 SHA-256</dt><dd id="aboutFingerprint">—</dd>
+          </dl>
+          <p class="field-help" data-en="Sidebar, motion, settings search, catalog parsing, and usage aggregation adapted from DSH Go.">侧栏、动效、设置搜索、模型解析和用量统计移植自 DSH Go。</p>
+          <p class="field-help" data-en="Built-in wireless debugging adapts Shizuku's Apache-licensed pairing code. The external Shizuku backend uses the MIT-licensed Shizuku API.">内置无线调试改编自 Shizuku 的无线配对代码，采用 Apache 2.0 许可。外部 Shizuku 后端使用 MIT 许可的 Shizuku API。</p>
+          <p class="field-help" data-en="AGPL-3.0. Provided as is for personal use on your own device.">本项目以 AGPL-3.0 按现状提供，面向个人在自有设备上的使用。</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-account" aria-labelledby="accountTitle" hidden>
+        <div class="page-heading">
+          <button class="text-back" type="button" data-go="settings"><svg aria-hidden="true"><use href="#i-back"/></svg><span data-en="Settings">设置</span></button>
+          <h1 id="accountTitle" tabindex="-1" data-en="API account">API 账号</h1>
+        </div>
+        <div class="panel" aria-labelledby="accountLogin">
+          <div class="panel-heading"><h2 id="accountLogin" data-en="Sign-in method">登录方式</h2><span class="status-chip" id="accountKeyState"></span></div>
+          <button class="row" id="accountKeyOpen" type="button" data-action="apiConfig">
+            <span class="action-icon"><svg aria-hidden="true"><use href="#i-key"/></svg></span>
+            <span class="row-copy"><span class="row-title" data-en="API key">API 密钥</span><span class="row-note" id="accountModelState"></span></span>
+            <svg class="arrow-icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+        <section aria-labelledby="accountUsageTitle">
+          <div class="panel-heading"><h2 id="accountUsageTitle" data-en="Token usage">Token 用量</h2><button class="button quiet" id="accountHistory" type="button" data-action="usage" data-en="Open history statistics">打开记录统计</button></div>
+          <div id="accountUsageDashboard"></div>
+        </section>
+        <p class="panel field-help" id="balanceUnavailable" hidden data-en="Balance requires a supported DeepSeek endpoint and a saved API key.">查询余额需要支持此功能的 DeepSeek 服务地址和已保存的 API 密钥。</p>
+        <div class="panel" id="accountBalancePanel" hidden>
+          <div class="panel-heading"><h2 data-en="DeepSeek account balance">DeepSeek 账号余额</h2></div>
+          <p class="account-balance-value" id="accountBalanceValue" hidden></p>
+          <p class="field-help" id="accountBalanceStatus" role="status"></p>
+          <div class="button-row"><button class="button secondary" id="refreshAccountBalance" type="button" data-en="Check balance">查询余额</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-history" aria-labelledby="historyListTitle" hidden>
+        <div class="page-heading"><h1 id="historyListTitle" tabindex="-1" data-en="History">记录</h1></div>
+        <details class="panel window-details history-usage" id="historyUsage">
+          <summary id="historyUsageSummary"><span data-en="Token usage">Token 用量</span> <strong id="historyTokenTotal">—</strong> <span data-en="Requests">请求数</span> <strong id="historyRequestCount">—</strong></summary>
+          <div id="usageDashboard"></div>
+        </details>
+      <label class="drawer-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="historySearch" type="search" maxlength="160" aria-label="搜索问题、回答或应用名" data-en-label="Search questions, answers, or app names" placeholder="搜索问题、回答或应用名" data-en-placeholder="Search questions, answers, or app names" autocomplete="off"></label>
+      <div class="drawer-controls">
+        <h2 class="drawer-history-heading"><svg aria-hidden="true"><use href="#i-threads"/></svg><span data-en="Conversations">对话记录</span></h2>
+        <div class="drawer-filters" role="group" aria-label="对话分类" data-en-label="Chat category">
+          <button type="button" data-history-filter="all" aria-pressed="true" data-en="All">全部</button>
+          <button type="button" data-history-filter="images" aria-pressed="false" data-en="Images">识图</button>
+          <button type="button" data-history-filter="audio" aria-pressed="false" data-en="Audio">听音</button>
+          <button type="button" data-history-filter="text" aria-pressed="false" data-en="Text">文字</button>
+        </div>
+        <div class="drawer-filters drawer-app-filters" id="historyAppFilters" role="group" aria-label="按应用筛选" data-en-label="Filter by app" hidden></div>
+      </div>
+      <div class="drawer-history" id="drawerHistory">
+        <div id="historyGroups"></div>
+        <p class="drawer-empty" id="historyEmpty" role="status" data-en="Completed answers will appear here.">已完成的回答会出现在这里。</p>
+        <button type="button" class="drawer-more" id="historyMore" data-en="Load older records" hidden>加载更早记录</button>
+      </div>
+      </section>
+
+      <section class="page history-detail" id="page-history-detail" aria-labelledby="historyTitle" hidden>
+        <div class="page-heading">
+          <button class="text-back" type="button" data-go="history"><svg aria-hidden="true"><use href="#i-back"/></svg><span data-en="History">记录</span></button>
+          <h1 id="historyTitle" tabindex="-1" data-en="Analysis record">问答记录</h1>
+          <p class="history-origin" id="historyOrigin"></p>
+          <p class="thread-header"><span id="historyMeta"></span><span id="historyImageMode" hidden></span></p>
+        </div>
+        <div class="button-row">
+          <button class="button secondary" id="historyReanalyze" type="button" data-en="Reanalyze current screen">重新分析当前屏幕</button>
+          <button class="button secondary" id="shareHistory" type="button" data-en="Share">分享</button>
+          <button class="button secondary" id="sendHistoryDshGo" type="button" data-en="Send to DSH Go" hidden>发送到 DSH Go</button>
+        </div>
+        <section class="thread-message" data-kind="question"><h2 class="thread-label" data-en="Question">问题</h2><p class="thread-copy" id="historyQuestion"></p></section>
+        <section class="thread-message" data-kind="answer"><h2 class="thread-label" data-en="Answer">回答</h2><p class="thread-copy" id="historyAnswer"></p></section>
+        <div class="thread-actions">
+          <span class="field-help" id="historyTokens" hidden></span>
+          <button class="button quiet" id="historyCopyAnswer" type="button" data-en="Copy answer">复制回答</button>
+          <button class="button quiet" id="deleteHistory" type="button" data-en="Delete record">删除记录</button>
+        </div>
+      </section>
+
+      <section class="page chat-home" id="page-ask" aria-label="对话" data-en-label="Chat">
+        <section class="thread-message" data-kind="question" id="askQuestionBlock" hidden><h2 class="thread-label" data-en="Question">问题</h2><p class="thread-copy" id="askQuestionText"></p></section>
+        <section class="thread-message" data-kind="answer" id="askAnswerBlock" hidden>
+          <h2 class="thread-label" data-en="Answer">回答</h2>
+          <p class="field-help" id="askImageMode" hidden></p>
+          <p class="thread-copy" id="askAnswerText" role="status"></p>
+          <button id="mediaSearch" class="chat-shortcut" type="button" hidden><svg aria-hidden="true"><use href="#i-search"/></svg><span data-en="Search this result">搜索这条听音结果</span></button>
+        </section>
+        <section class="thread-message" data-kind="answer" id="homeCaptions" hidden>
+          <h2 class="thread-label" data-en="Live captions">实时字幕</h2>
+          <p class="thread-copy" id="homeCaptionText"></p>
+        </section>
+        <!-- DSH Go ChatEmptyState layout port. Entry motion and original source links are in chat-home.css. -->
+        <div class="chat-landing">
+          <div class="chat-starter" id="homeStarter">
+            <h1 id="askTitle" tabindex="-1" data-en="What’s on your mind?">今天想聊些什么？</h1>
+            <p class="chat-intro" data-en="Start with a message, your screen, or audio.">用文字、画面或声音开启对话。</p>
+          </div>
+          <div class="chat-options" role="group" aria-label="本次对话设置" data-en-label="Conversation settings">
+            <button class="chat-option" id="homeMode" type="button" aria-haspopup="dialog" aria-controls="modeSheet"><svg aria-hidden="true"><use href="#i-chat-mode"/></svg><span id="homeModeLabel">文字对话</span><svg class="chat-chevron" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <button class="chat-option" id="homeAccess" type="button" aria-haspopup="dialog" aria-controls="accessSheet"><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="homeAccessLabel">工作区内查看</span><svg class="chat-chevron" aria-hidden="true"><use href="#i-down"/></svg></button>
+          </div>
+          <div class="chat-starters" role="group" aria-label="开始使用" data-en-label="Get started">
+            <button type="button" class="chat-starter-card" id="homeCard-image" data-home-action="image">
+              <span class="chat-starter-glyph"><svg aria-hidden="true"><use href="#i-scan"/></svg></span>
+              <strong data-en="Screen analysis">屏幕识图</strong>
+              <small data-en="Ask about your screen">解读当前画面</small>
+            </button>
+            <button type="button" class="chat-starter-card" id="homeCard-audio" data-home-action="audio">
+              <span class="chat-starter-glyph"><svg aria-hidden="true"><use href="#i-audio-wave"/></svg></span>
+              <strong data-en="Audio search">听音搜索</strong>
+              <small data-en="Identify playing audio">识别正在播放的声音</small>
+            </button>
+            <button type="button" class="chat-starter-card" id="homeCard-subtitle" data-home-action="subtitle">
+              <span class="chat-starter-glyph"><svg aria-hidden="true"><use href="#i-captions"/></svg></span>
+              <strong id="homeCardCaptionsLabel" data-en="Live captions">实时字幕</strong>
+              <small data-en="Read along in the window">随声音在小窗显示</small>
+            </button>
+            <button type="button" class="chat-starter-card" id="homeCard-uitree" data-home-action="uitree">
+              <span class="chat-starter-glyph"><svg aria-hidden="true"><use href="#i-scan"/></svg></span>
+              <strong data-en="Page structure">页面结构</strong>
+              <small data-en="Read the accessibility tree without a screenshot">读取无障碍树，不截图</small>
+            </button>
+          </div>
+        </div>
+        <form class="chat-composer" id="askForm">
+          <div class="chat-shortcuts" role="group" aria-label="对话快捷入口" data-en-label="Conversation shortcuts">
+            <button class="chat-shortcut" id="homeWindow" type="button" role="switch" aria-checked="false" aria-label="小窗" data-en-label="Window"><svg aria-hidden="true"><use href="#i-window"/></svg><span data-en="Window">小窗</span></button>
+            <button class="chat-shortcut" id="homeUsage" type="button" data-action="usage"><svg aria-hidden="true"><use href="#i-usage-bars"/></svg><span data-en="Token usage">Token 用量</span></button>
+            <button class="chat-shortcut" id="homeWebSearch" type="button" role="switch" aria-checked="true" aria-label="联网搜索" data-en-label="Web search"><svg aria-hidden="true"><use href="#i-search"/></svg><span data-en="Web search">联网搜索</span><span class="switch" aria-hidden="true"></span></button>
+          </div>
+          <button class="chat-shortcut chat-run-mode" type="button" id="homeRunMode" hidden>开始</button>
+          <p class="inline-state" id="askStatus" role="status" hidden></p>
+          <button class="chat-shortcut" id="askRetry" type="button" data-en="Retry" hidden>重试</button>
+          <div class="chat-input-bar">
+            <button class="icon-button chat-input-tool" type="button" id="toolsTrigger" aria-haspopup="dialog" aria-controls="toolsSheet" aria-label="工具" data-en-label="Tools"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <textarea id="askInput" rows="1" maxlength="2000" aria-label="消息" data-en-label="Message" placeholder="给 Serans 发消息…" data-en-placeholder="Send a message to Serans…"></textarea>
+            <button class="icon-button chat-send" id="askSend" type="submit" aria-label="发送" data-en-label="Send"><svg aria-hidden="true"><use href="#i-send-up"/></svg></button>
+          </div>
+        </form>
+      </section>
+    </main>
+    </div>
+    <button class="side-scrim" id="sideScrim" type="button" tabindex="-1" aria-label="关闭侧栏" data-en-label="Close sidebar" aria-hidden="true"></button>
+    <aside class="side-drawer" id="sideDrawer" role="dialog" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+      <div class="drawer-header">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-ate-brand"/></svg></span>
+        <strong id="drawerTitle">serans-ate</strong>
+        <button class="icon-button" id="drawerClose" type="button" aria-label="关闭侧栏" data-en-label="Close sidebar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button class="drawer-new" id="drawerNew" type="button"><svg aria-hidden="true"><use href="#i-compose"/></svg><span data-en="New chat">新对话</span></button>
+      </div>
+      <nav class="drawer-nav" aria-label="主导航" data-en-label="Main navigation">
+        <button class="drawer-link" id="drawerChat" type="button"><svg aria-hidden="true"><use href="#i-threads"/></svg><span data-en="Chat">对话</span></button>
+        <button class="drawer-link" id="drawerHome" type="button"><svg aria-hidden="true"><use href="#i-window"/></svg><span data-en="Window">小窗</span></button>
+        <button class="drawer-link" id="drawerRecords" type="button"><svg aria-hidden="true"><use href="#i-usage-bars"/></svg><span data-en="History">记录</span></button>
+        <button class="drawer-link" id="drawerSettings" type="button"><svg aria-hidden="true"><use href="#i-settings"/></svg><span data-en="Settings">设置</span></button>
+      </nav>
+    </aside>
+
+    <dialog class="sheet" id="themeSheet" aria-labelledby="themeTitle"><div class="sheet-heading"><h2 id="themeTitle" data-en="Theme">主题</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>            <div class="row preference-row"><span class="row-copy"><span class="row-title" data-en="Theme">界面主题</span></span><div class="segmented" role="group" aria-label="界面主题" data-en-label="Theme"><button class="button quiet" type="button" id="themeDay" aria-pressed="true" data-en="Light">浅色</button><button class="button quiet" type="button" id="themeNight" aria-pressed="false" data-en="Dark">深色</button></div></div>
+</dialog>
+        <dialog class="sheet" id="languageSheet" aria-labelledby="languageTitle"><div class="sheet-heading"><h2 id="languageTitle" data-en="Language">语言</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>            <div class="row preference-row"><span class="row-copy"><span class="row-title" data-en="Language">界面语言</span></span><div class="segmented" role="group" aria-label="界面语言" data-en-label="Language"><button class="button quiet" type="button" id="languageChinese" aria-pressed="true">中文</button><button class="button quiet" type="button" id="languageEnglish" aria-pressed="false">English</button></div></div>
+</dialog>
+    <aside class="side-drawer quick-drawer" id="quickDrawer" role="dialog" aria-labelledby="quickTitle" aria-hidden="true" inert>
+      <div class="quick-heading">
+        <h2 id="quickTitle" data-en="Shortcuts">快捷入口</h2>
+        <button class="icon-button" id="quickClose" type="button" aria-label="关闭快捷入口" data-en-label="Close shortcuts"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <nav class="drawer-nav" aria-labelledby="quickTitle">
+        <button class="drawer-link" type="button" data-quick-go="analysis"><svg aria-hidden="true"><use href="#i-scan"/></svg><span data-en="Screen analysis">屏幕分析</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <button class="drawer-link" type="button" data-quick-go="appearance"><svg aria-hidden="true"><use href="#i-palette"/></svg><span data-en="Window appearance">小窗外观</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <button class="drawer-link" type="button" data-quick-go="account"><svg aria-hidden="true"><use href="#i-key"/></svg><span data-en="API account">API 账号</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <button class="drawer-link" type="button" data-quick-go="settings"><svg aria-hidden="true"><use href="#i-settings"/></svg><span data-en="Settings">设置</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      </nav>
+    </aside>
+
+    <dialog class="sheet chat-sheet" id="modeSheet" aria-labelledby="modeTitle">
+      <div class="sheet-heading"><h2 id="modeTitle" data-en="Conversation mode">对话模式</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="chat-sheet-options">
+        <button type="button" class="chat-sheet-option" data-mode="text" aria-pressed="true"><svg aria-hidden="true"><use href="#i-threads"/></svg><span><strong data-en="Text chat">文字对话</strong><small data-en="Ask and follow up by typing">输入消息并继续追问</small></span></button>
+        <button type="button" class="chat-sheet-option" data-mode="image" aria-pressed="false"><svg aria-hidden="true"><use href="#i-scan"/></svg><span><strong data-en="Screen analysis">识图模式</strong><small data-en="Ask the model about the current screen">针对当前画面提问</small></span></button>
+        <button type="button" class="chat-sheet-option" data-mode="audio" aria-pressed="false"><svg aria-hidden="true"><use href="#i-audio-wave"/></svg><span><strong data-en="Audio search">听音搜索模式</strong><small data-en="Identify playing audio and search its result">识别播放中的声音，可搜索识别结果</small></span></button>
+        <button type="button" class="chat-sheet-option" data-mode="subtitle" aria-pressed="false"><svg aria-hidden="true"><use href="#i-captions"/></svg><span><strong data-en="Live captions">字幕模式</strong><small data-en="Read live captions from playing audio">随播放中的音频显示字幕</small></span></button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet chat-sheet" id="toolsSheet" aria-labelledby="toolsTitle">
+      <div class="sheet-heading"><h2 id="toolsTitle" data-en="Tools">工具</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <section class="tool-group" aria-labelledby="screenTools"><h3 id="screenTools" data-en="Screen">看屏幕</h3><div class="chat-sheet-options">
+        <button class="chat-sheet-option" id="toolImage" type="button" data-home-action="image"><svg aria-hidden="true"><use href="#i-scan"/></svg><span data-en="Screen analysis">屏幕识图</span></button>
+        <button class="chat-sheet-option" id="toolStructure" type="button" data-home-action="uitree"><svg aria-hidden="true"><use href="#i-window"/></svg><span data-en="Page structure">页面结构</span></button>
+      </div></section>
+      <section class="tool-group" aria-labelledby="audioTools"><h3 id="audioTools" data-en="Audio">听声音</h3><div class="chat-sheet-options">
+        <button class="chat-sheet-option" id="toolAudio" type="button" data-home-action="audio"><svg aria-hidden="true"><use href="#i-audio-wave"/></svg><span data-en="Audio search">听音搜索</span></button>
+        <button class="chat-sheet-option" id="toolCaptions" type="button" data-home-action="subtitle"><svg aria-hidden="true"><use href="#i-captions"/></svg><span id="toolCaptionsLabel" data-en="Live captions">实时字幕</span></button>
+      </div></section>
+      <section class="tool-group" aria-labelledby="localTools"><h3 id="localTools" data-en="Local">本机</h3><div class="chat-sheet-options">
+        <button class="chat-sheet-option" id="toolWorkspace" type="button" data-home-action="workspace"><svg aria-hidden="true"><use href="#i-folder"/></svg><span data-en="Local workspace">本机工作区</span></button>
+      </div></section>
+      <div class="button-row tool-controls">
+        <button class="button quiet" type="button" id="toolAnalysisSettings" data-go="analysis" data-en="Analysis settings">分析设置</button>
+        <button class="button quiet" type="button" id="toolSearch" data-home-action="search" data-en="Search the web">搜索网页</button>
+        <button class="button quiet" type="button" id="homeTextMode" data-en="Return to text chat" hidden>返回文字对话</button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet chat-sheet" id="accessSheet" aria-labelledby="accessTitle">
+      <div class="sheet-heading"><h2 id="accessTitle" data-en="Conversation permissions">对话权限</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="chat-sheet-options">
+        <button type="button" class="chat-sheet-option" data-access="none" aria-pressed="false"><svg aria-hidden="true"><use href="#i-search"/></svg><span><strong data-en="Web only">不可查看</strong><small data-en="Search the web using the query you enter">仅使用你输入的内容联网搜索</small></span></button>
+        <button type="button" class="chat-sheet-option" data-access="workspace" aria-pressed="true"><svg aria-hidden="true"><use href="#i-folder"/></svg><span><strong data-en="Workspace access">工作区内查看</strong><small data-en="Read the workspace content you authorize">读取你授权的工作区内容</small></span></button>
+        <button type="button" class="chat-sheet-option" data-access="full" aria-pressed="false"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><strong data-en="Full granted access">完全权限</strong><small data-en="Use device access granted through Android">使用系统已授权的手机访问能力</small></span></button>
+        <button type="button" class="chat-sheet-option" data-access="review" aria-pressed="false"><svg aria-hidden="true"><use href="#i-chat-mode"/></svg><span><strong data-en="Automatic review">自动审查</strong><small data-en="The model reviews requests and asks when unsure">由模型审查操作，拿不准时问你</small></span></button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet chat-sheet" id="modelsSheet" aria-labelledby="homeModelsTitle">
+      <div class="sheet-heading"><h2 id="homeModelsTitle" data-en="Choose model">选择模型</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="field-help" id="modelListStatus" role="status" hidden></p>
+      <div class="chat-sheet-options" id="availableModels"></div>
+      <div class="button-row">
+        <button class="button secondary" type="button" id="refreshModels" data-en="Refresh models">刷新模型列表</button>
+        <button class="button quiet" type="button" id="modelPickerConfig" data-en="API settings">API 设置</button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="modelSheet" aria-labelledby="modelTitle">
+      <div class="sheet-heading"><h2 id="modelTitle" data-en="API key and model">API 密钥与模型</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="field-help" data-en="Use a Chat Completions endpoint. Enabled image and audio features send the corresponding media to this service.">使用兼容 Chat Completions 的地址。启用图片或音频功能后，对应内容会发送到这个服务。</p>
+      <form id="modelForm" autocomplete="off">
+        <div class="field"><label for="apiEndpoint" data-en="Service endpoint">服务地址</label><input type="url" id="apiEndpoint" inputmode="url" spellcheck="false" placeholder="https://example.com/v1/chat/completions"></div>
+        <div class="field"><label for="apiModel" data-en="Model name">模型名称</label><input id="apiModel" autocapitalize="none" spellcheck="false"></div>
+        <div class="field"><label for="apiKey">API Key</label><input id="apiKey" type="password" autocomplete="new-password" aria-describedby="apiKeyHint"><small class="field-help" id="apiKeyHint"></small></div>
+        <div class="button-row"><button type="button" class="button secondary" id="refreshDraftModels" data-en="Load provider models">获取服务商模型</button></div>
+        <select class="draft-model-options" id="draftModelOptions" aria-label="服务商模型" data-en-label="Provider models" hidden></select>
+        <p class="field-help" id="draftModelStatus" role="status" hidden></p>
+        <div class="check-list">
+          <label id="apiClearKeyOption" hidden><input id="apiClearKey" type="checkbox"><span data-en="Remove the saved key">清除已保存的密钥</span></label>
+          <label><input id="apiImageInput" type="checkbox"><span data-en="Image input">支持图片输入</span></label>
+          <label><input id="apiAudioInput" type="checkbox"><span data-en="Audio input">支持音频输入</span></label>
+        </div>
+        <p class="inline-state" id="modelError" role="alert" data-state="error" hidden></p>
+        <div class="button-row"><button type="submit" class="button primary" id="apiSave" data-en="Save configuration">保存配置</button></div>
+      </form>
+    </dialog>
+    <dialog class="sheet chat-sheet" id="searchSheet" aria-labelledby="webSearchTitle">
+      <div class="sheet-heading"><h2 id="webSearchTitle" data-en="Web search">联网搜索</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <form id="webSearchForm">
+        <div class="field"><label for="webQuery" data-en="Search query">搜索词</label><input id="webQuery" type="search" maxlength="2000" required></div>
+        <div class="button-row">
+          <button type="submit" class="button secondary" data-en="Open browser">在浏览器搜索</button>
+          <button type="button" class="button quiet" id="apiWebSearch" data-en="Search with DeepSeek API">用 DeepSeek API 搜索</button>
+        </div>
+        <button class="row" type="button" id="deepSeekSearch" role="switch" aria-checked="true"><span class="row-copy" data-en="DeepSeek search tool">DeepSeek 搜索工具</span><span class="switch" aria-hidden="true"></span></button>
+        <p class="field-help" id="apiSearchCost" data-en="DeepSeek API search is separately metered.">DeepSeek API 搜索单独按量计费。</p>
+      </form>
+      <p class="field-help" id="webSearchStatus" role="status" hidden></p>
+      <div class="chat-sheet-options" id="webSearchResults"></div>
+    </dialog>
+    <dialog class="sheet chat-sheet" id="appUpdateSheet" aria-labelledby="appUpdateTitle">
+      <div class="sheet-heading"><h2 id="appUpdateTitle" data-en="App updates">应用更新</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <dl class="diagnostic-summary">
+        <dt data-en="Installed version">当前版本</dt><dd id="appUpdateInstalled">—</dd>
+        <dt id="appUpdateCandidateLabel" data-en="Update version" hidden>更新版本</dt><dd id="appUpdateCandidate" hidden></dd>
+      </dl>
+      <p class="inline-state" id="appUpdateStatus" role="status"></p>
+      <div class="button-row">
+        <button class="button primary" id="appUpdateNext" type="button" hidden></button>
+        <button class="button secondary" id="appUpdateCheck" type="button" data-en="Check for updates">检查更新</button>
+        <button class="button quiet" id="appUpdateLocal" type="button" data-en="Choose local APK">选择本地 APK</button>
+      </div>
+    </dialog>
+    <dialog class="sheet chat-sheet" id="logsSheet" aria-labelledby="logsTitle">
+      <div class="sheet-heading"><h2 id="logsTitle" data-en="Diagnostics">日志</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <section class="crash-records" aria-labelledby="crashRecordsTitle">
+        <h3 id="crashRecordsTitle" data-en="Crash records">崩溃记录</h3>
+        <div class="button-row">
+          <button class="button secondary" id="exportDiagnosticBundle" type="button" data-en="Export diagnostics ZIP">导出诊断包</button>
+          <button class="button quiet" id="clearCrashReports" type="button" data-en="Clear all">清除全部</button>
+        </div>
+        <p class="field-help" id="diagnosticExportStatus" role="status" hidden></p>
+        <p class="field-help" id="crashClearError" role="alert" data-en="Some crash records could not be cleared." hidden>部分崩溃记录清除失败。</p>
+        <p class="field-help" id="crashReportsEmpty" data-en="No crash records.">暂无崩溃记录。</p>
+        <ul class="crash-list" id="crashReportList"></ul>
+      </section>
+      <dl class="diagnostic-summary" id="diagnosticSummary"></dl>
+      <div class="button-row"><button class="button secondary" id="exportDiagnostics" type="button" data-en="Export diagnostics JSON">导出诊断 JSON</button></div>
+      <ul class="local-log-list" id="logList"></ul>
+    </dialog>
+    <dialog class="sheet chat-sheet" id="crashReportSheet" aria-labelledby="crashReportTitle">
+      <div class="sheet-heading"><h2 id="crashReportTitle" data-en="Crash details">崩溃详情</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <pre class="crash-report-text" id="crashReportText"></pre>
+    </dialog>
+    <dialog class="sheet chat-sheet" id="clearCrashSheet" aria-labelledby="clearCrashTitle" aria-describedby="clearCrashHelp">
+      <div class="sheet-heading"><h2 id="clearCrashTitle" data-en="Clear all crash records?">清除全部崩溃记录？</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="field-help" id="clearCrashHelp" data-en="This will delete all crash records stored in the app.">此操作会删除应用内保存的全部崩溃记录。</p>
+      <div class="button-row"><button class="button secondary" type="button" data-dismiss autofocus data-en="Cancel">取消</button><button class="button primary" id="confirmClearCrashes" type="button" data-en="Clear all">清除全部</button></div>
+    </dialog>
+    <dialog class="sheet" id="historyAppsSheet" aria-labelledby="historyAppsTitle">
+      <div class="sheet-heading"><h2 id="historyAppsTitle" data-en="More apps">更多应用</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="history-app-options" id="historyAppOptions"></div>
+    </dialog>
+    <dialog class="sheet" id="deleteHistorySheet" aria-labelledby="deleteHistoryTitle">
+      <div class="sheet-heading"><h2 id="deleteHistoryTitle" data-en="Delete this record?">删除这条问答记录？</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭确认" data-en-label="Dismiss confirmation"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="field-help" data-en="The question and answer will be removed from this device.">这条问题和回答将从本机记录中删除。</p>
+      <div class="button-row"><button type="button" class="button secondary" data-dismiss data-en="Cancel">取消</button><button type="button" class="button primary" id="confirmDeleteHistory" data-en="Delete">删除</button></div>
+    </dialog>
+    <dialog class="sheet" id="closeSheet" aria-labelledby="closeTitle">
+      <div class="sheet-heading"><h2 id="closeTitle" data-en="Close the window?">关闭隐私小窗？</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭确认" data-en-label="Dismiss confirmation"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="field-help" data-en="You can open it again from the Window tab.">你可以随时从小窗页重新打开。</p>
+      <div class="button-row"><button type="button" class="button secondary" data-dismiss data-en="Cancel">取消</button><button type="button" class="button primary" id="confirmClose" data-en="Close window">关闭小窗</button></div>
+    </dialog>
+    <dialog class="sheet" id="responsibleUseSheet" aria-labelledby="responsibleUseTitle">
+      <div class="sheet-heading"><h2 id="responsibleUseTitle" data-en="Responsible use">使用边界与责任</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="responsibleUseBody"></div>
+    </dialog>
+    <dialog class="sheet" id="licenseSheet" aria-labelledby="licenseTitle">
+      <div class="sheet-heading"><h2 id="licenseTitle" data-en="Open-source notice">开源代码说明</h2><button class="icon-button" type="button" data-dismiss aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="field-help">DSH Go · ccch1mneyyy · GNU AGPL v3</p>
+      <p class="field-help" data-en="The sidebar gesture, page transition and detail disclosure draw on the mobile client's source. The source archive includes attribution and license text.">侧栏手势、页面转场和详情展开移植自移动端代码。源码包附有出处与许可证全文。</p>
+      <p class="field-help license-address">github.com/ccch1mneyyy/dsh-Go</p>
+      <p class="field-help"><strong>Shizuku · Apache License 2.0</strong></p>
+      <p class="field-help" data-en="Copyright holders: RikkaApps and Shizuku contributors. The reused startup code was adapted for SERANS-ATE.">版权所有者为 RikkaApps 与 Shizuku 贡献者。复用的启动代码已按 SERANS-ATE 的需要改编。</p>
+      <p class="field-help license-address">github.com/RikkaApps/Shizuku<br><code>b844bc491f1790c72328e1a8e5b2349f8978f0ea</code></p>
+      <p class="field-help"><strong>Shizuku-API 13.1.5 · MIT License</strong><br>Copyright (c) 2021 RikkaW</p>
+      <details class="license-text">
+        <summary>Shizuku-API MIT License</summary>
+        <pre><code>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</code></pre>
+      </details>
+      <p class="field-help"><strong>Conscrypt Android 2.8.0 · Apache License 2.0</strong><br>Copyright 2016 The Android Open Source Project</p>
+      <details>
+        <summary data-en="Read Apache License 2.0">查看 Apache License 2.0 全文</summary>
+        <pre class="thread-copy"><code>
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#39;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</code></pre>
+      </details>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+</body>
+</html>
+

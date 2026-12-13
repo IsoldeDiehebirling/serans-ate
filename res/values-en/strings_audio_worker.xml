@@ -1,0 +1,5 @@
+<resources>
+    <string name="capture_microphone_permission">Microphone permission is required to record this audio search.</string>
+    <string name="capture_microphone_no_sound">The microphone recorded no sound. Check for nearby sound and try again.</string>
+    <string name="capture_microphone_failed">Could not record with the microphone. Try again in a moment.</string>
+</resources>

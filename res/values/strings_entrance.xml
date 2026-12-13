@@ -1,0 +1,12 @@
+<resources>
+    <string name="entrance_analyze">分析当前屏幕</string>
+    <string name="entrance_captions">实时字幕</string>
+    <string name="entrance_audio">听取屏幕声音</string>
+    <string name="entrance_open_app">打开 SERANS-ATE</string>
+    <string name="entrance_remove">移除悬浮入口</string>
+    <string name="entrance_menu">小窗入口菜单</string>
+    <string name="entrance_accessibility">隐私小球。双击展开，可从无障碍操作中分析屏幕或打开菜单。</string>
+    <string name="entrance_notifications_disabled">请开启 SERANS-ATE 通知，才能使用通知入口。</string>
+    <item type="id" name="entrance_analyze_action" />
+    <item type="id" name="entrance_menu_action" />
+</resources>

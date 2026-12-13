@@ -1,0 +1,7 @@
+<resources>
+    <string name="audio_microphone_title">Use the microphone for this audio search?</string>
+    <string name="audio_microphone_message">No usable playback audio was captured. You can record one clip of about %1$d seconds with the microphone. It may pick up nearby voices. The recording will be sent to your configured audio model. Recording stops when you leave the app.</string>
+    <string name="audio_microphone_allow_once">Use microphone once</string>
+    <string name="audio_microphone_pending">Recording this clip with the microphone…</string>
+    <string name="audio_microphone_foreground">Start audio search while SERANS-ATE is in the foreground to choose the microphone.</string>
+</resources>

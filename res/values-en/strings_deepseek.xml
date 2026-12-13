@@ -1,0 +1,27 @@
+<resources>
+    <string name="account_balance_unsupported">Balance lookup is unavailable for this service.</string>
+    <string name="deepseek_key_required">Save a DeepSeek API key first.</string>
+    <string name="deepseek_key_invalid">Check your saved DeepSeek API key.</string>
+    <string name="account_balance_key_rejected">DeepSeek rejected this API key. Check your settings.</string>
+    <string name="account_balance_unavailable">DeepSeek could not return the balance. Try again in a moment.</string>
+    <string name="account_balance_timeout">The balance request timed out. Try again in a moment.</string>
+    <string name="account_balance_tls">Could not verify the HTTPS connection to the DeepSeek balance API.</string>
+    <string name="account_balance_read_failed">Could not read the balance data returned by DeepSeek.</string>
+    <string name="account_balance_connection">Could not connect to the DeepSeek balance API. Check your network and try again.</string>
+    <string name="deepseek_search_unsupported">DeepSeek web search is unavailable for this service.</string>
+    <string name="deepseek_search_length">Enter a search term with 1 to 128 characters.</string>
+    <string name="deepseek_search_timeout">Web search timed out. Try again in a moment.</string>
+    <string name="deepseek_search_tls">Could not verify the HTTPS connection to the DeepSeek search API.</string>
+    <string name="deepseek_search_format">Could not read the search results returned by DeepSeek.</string>
+    <string name="deepseek_search_connection">Could not connect to the DeepSeek search API. Check your network.</string>
+    <string name="deepseek_search_large">The search response is too large to read.</string>
+    <string name="deepseek_search_key_rejected">DeepSeek Search rejected the API key. Check your permissions and settings.</string>
+    <string name="deepseek_search_no_balance">The DeepSeek balance is too low to use web search.</string>
+    <string name="deepseek_search_rate_limit">Too many DeepSeek search requests. Try again in a moment.</string>
+    <string name="deepseek_search_http_failed">DeepSeek could not complete the search (%1$d).</string>
+    <string name="history_source_screen">Screen analysis</string>
+    <string name="history_source_window_image">Floating-window screen analysis</string>
+    <string name="history_source_audio">Audio analysis</string>
+    <string name="history_source_question">Text question</string>
+    <string name="history_key_redacted">[key redacted]</string>
+</resources>

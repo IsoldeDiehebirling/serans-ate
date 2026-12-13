@@ -1,0 +1,5 @@
+<resources>
+    <string name="analysis_job_unavailable">Analysis could not start. Try again.</string>
+    <string name="analysis_job_cancelled">Analysis was canceled.</string>
+    <string name="analysis_job_empty">The analysis service returned no displayable result.</string>
+</resources>

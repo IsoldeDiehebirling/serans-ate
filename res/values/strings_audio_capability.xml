@@ -1,0 +1,7 @@
+<resources>
+    <string name="audio_microphone_title">本次听音使用麦克风？</string>
+    <string name="audio_microphone_message">没有从设备播放中取得可用声音。可用麦克风录制一段约 %1$d 秒的音频。它可能收录周围人声，录音会发送给你配置的音频模型。离开应用时会停止录音。</string>
+    <string name="audio_microphone_allow_once">本次使用麦克风</string>
+    <string name="audio_microphone_pending">正在用麦克风录制本次听音…</string>
+    <string name="audio_microphone_foreground">请在 SERANS-ATE 前台发起听音，才能选择使用麦克风。</string>
+</resources>

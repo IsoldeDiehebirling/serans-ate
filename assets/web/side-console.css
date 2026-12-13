@@ -1,0 +1,268 @@
+/* SPDX-FileCopyrightText: 2026 CikeSeven
+   SPDX-License-Identifier: MIT
+   Drawer projection adapted from DSH Go's HomeShell, revision 17a677a78713d7f3e1a3f82024466d369383e2e0.
+   https://github.com/ccch1mneyyy/dsh-Go/blob/17a677a78713d7f3e1a3f82024466d369383e2e0/app/lib/ui/shell/home_shell.dart */
+
+.app {
+  --drawer-width: min(calc(320px + env(safe-area-inset-left, 0px)), calc(100vw - 56px));
+  --drawer-progress: 0;
+  --quick-progress: 0;
+  --quick-width: min(calc(73vw + env(safe-area-inset-right, 0px)), 296px);
+  --drawer-surface: #111d2c;
+  --drawer-text: #f7f9fa;
+  --drawer-subtle: #a4b2c2;
+  --drawer-line: #344457;
+  --drawer-active: #263841;
+  --drawer-accent: #d5f667;
+  --drawer-edge: env(safe-area-inset-left, 0px);
+  --drawer-gutter: clamp(14px, 4.7vw, 22px);
+  overflow-x: clip;
+}
+
+.app > .workspace {
+  translate: calc((var(--drawer-width) * var(--drawer-progress) - var(--quick-width) * var(--quick-progress)) * .14) 0;
+}
+
+.top-identity { display: flex; min-width: 0; align-items: center; gap: 12px; }
+
+.topbar #drawerTrigger {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex: 0 0 44px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.topbar #drawerTrigger svg { width: 23px; height: 23px; }
+
+.side-scrim {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: rgb(8 16 25 / 57%);
+  border: 0;
+  opacity: max(var(--drawer-progress), var(--quick-progress));
+  touch-action: pan-y pinch-zoom;
+}
+
+.side-drawer {
+  position: fixed;
+  z-index: 11;
+  inset: 0 auto 0 0;
+  display: grid;
+  width: var(--drawer-width);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-left: var(--drawer-edge);
+  background: var(--drawer-surface);
+  color: var(--drawer-text);
+  border-right: 1px solid var(--drawer-line);
+  box-shadow: 12px 0 35px #020a1745;
+  transform: translateX(calc((100% + 24px) * (var(--drawer-progress) - 1)));
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+
+.app:not([data-drawer-visible]) > #sideDrawer,
+.app:not([data-quick-visible]) > #quickDrawer,
+.app:not([data-drawer-visible]):not([data-quick-visible]) > .side-scrim {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body:has(.app:is([data-drawer-state="open"], [data-quick-state="open"])) { overflow-y: hidden; }
+.app[data-drawer-state="dragging"] > #sideDrawer,
+.app[data-quick-state="dragging"] > #quickDrawer { user-select: none; }
+
+.side-drawer.quick-drawer {
+  inset: 0 0 0 auto;
+  width: var(--quick-width);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) 0;
+  border-radius: 30px 0 0 30px;
+  box-shadow: -10px 0 28px #140a0850;
+  transform: translateX(calc((100% + 24px) * (1 - var(--quick-progress))));
+}
+
+.quick-heading {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--drawer-gutter) 12px;
+  border-bottom: 1px solid var(--drawer-line);
+}
+
+.quick-heading h2 {
+  min-width: 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.quick-heading .icon-button { background: var(--drawer-control); color: var(--drawer-text); border-color: transparent; border-radius: 50%; }
+.quick-drawer .drawer-nav { flex: 1; padding-inline: var(--drawer-gutter); }
+.quick-drawer .drawer-link { min-height: 50px; padding-inline: 11px; border-radius: var(--radius-control); }
+.quick-drawer .drawer-link + .drawer-link { box-shadow: none; }
+.quick-drawer .drawer-link > span { min-width: 0; overflow-wrap: anywhere; }
+
+.drawer-header {
+  display: flex;
+  min-width: 0;
+  min-height: 80px;
+  align-items: center;
+  gap: clamp(9px, 3vw, 13px);
+  padding: calc(15px + env(safe-area-inset-top, 0px)) var(--drawer-gutter) 15px;
+  border-bottom: 1px solid var(--drawer-line);
+}
+
+.drawer-header :is(.brand-mark, .drawer-brand-mark) {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  color: var(--drawer-accent);
+  background: transparent;
+  border: 1px solid var(--drawer-line);
+  border-radius: 3px;
+}
+
+.drawer-header :is(.brand-mark, .drawer-brand-mark) svg { width: 24px; height: 24px; }
+.drawer-header :is(.drawer-brand, .wordmark) { min-width: 0; }
+.drawer-header :is(.drawer-brand, .wordmark) .brand-mark { margin-right: 0; }
+.drawer-header #drawerTitle {
+  min-width: 0;
+  font-size: .94rem;
+  font-weight: 780;
+  line-height: 1.25;
+  letter-spacing: .14em;
+  color: var(--drawer-text);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.drawer-header p { margin-top: 4px; color: var(--drawer-subtle); font-size: .72rem; line-height: 1.3; }
+.drawer-header button, .drawer-footer button {
+  background: transparent;
+  color: var(--drawer-text);
+  border: 1px solid var(--drawer-line);
+  border-radius: 3px;
+}
+
+.drawer-header button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  margin-inline-start: auto;
+  padding: 0;
+}
+
+.drawer-header button svg { width: 19px; height: 19px; }
+
+.drawer-nav {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-content: flex-start;
+  padding: 14px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.drawer-link {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 66px;
+  flex: 0 0 auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 10px var(--drawer-gutter);
+  background: transparent;
+  color: var(--drawer-text);
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+}
+
+.drawer-link + .drawer-link { box-shadow: inset 0 1px #c9d9ef15; }
+.drawer-link[aria-current="page"] { background: var(--drawer-active); }
+.drawer-link[aria-current="page"]::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--drawer-accent);
+  content: "";
+}
+
+.drawer-link > svg:first-child { width: 24px; height: 24px; color: var(--drawer-subtle); }
+.drawer-link > svg:last-child { width: 16px; height: 16px; color: var(--drawer-subtle); }
+.drawer-link[aria-current="page"] > svg { color: var(--drawer-accent); }
+.drawer-link-copy { display: grid; min-width: 0; gap: 3px; overflow-wrap: anywhere; }
+.drawer-link-copy > :first-child { color: var(--drawer-text); font-size: .92rem; font-weight: 710; line-height: 1.3; }
+.drawer-link-copy > :not(:first-child) { color: var(--drawer-subtle); font-size: .73rem; line-height: 1.36; }
+.drawer-link[aria-current="page"] .drawer-link-copy > :first-child { color: var(--drawer-accent); }
+
+.drawer-footer {
+  display: flex;
+  min-width: 0;
+  min-height: 65px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 12px var(--drawer-gutter) calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--drawer-line);
+}
+
+.drawer-footer button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  font-size: .79rem;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+
+.drawer-footer button svg { width: 17px; height: 17px; color: var(--drawer-accent); }
+.drawer-footer small, .drawer-version { color: var(--drawer-subtle); font-family: ui-monospace, monospace; font-size: .72rem; letter-spacing: .075em; }
+
+.side-drawer svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.side-drawer button:focus-visible { outline: 2px solid var(--drawer-accent); outline-offset: -4px; }
+.side-drawer button:active { background: var(--drawer-active); }
+
+@media (hover: hover) {
+  .side-drawer button:hover { background: var(--drawer-active); }
+  .topbar #drawerTrigger:hover { border-color: var(--control-border); }
+}
+
+@media (max-height: 500px) {
+  .drawer-header { min-height: 62px; padding-top: calc(8px + env(safe-area-inset-top, 0px)); padding-bottom: 8px; }
+  .drawer-nav { padding-block: 6px; }
+  .drawer-footer { min-height: 55px; padding-top: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app > .workspace { translate: none; }
+}

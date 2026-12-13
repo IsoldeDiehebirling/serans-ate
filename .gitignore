@@ -1,0 +1,28 @@
+# build outputs
+build/
+dist/
+classes/
+classes.jar
+dex/
+resources.zip
+*.apk
+*.idsig
+*.log
+__pycache__/
+*.py[cod]
+local.properties
+
+# local tools
+tools/tmp/
+tools/build-env/
+tools/platform-tools/
+tools/codex-home/
+tools/codex-cli/
+
+# system
+.DS_Store
+Thumbs.db
+
+# signing keys must never be committed
+*.jks
+*.keystore

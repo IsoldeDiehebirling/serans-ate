@@ -1,0 +1,10 @@
+<resources>
+    <string name="overlay_service_channel">Privacy window</string>
+    <string name="overlay_service_message">The floating window service is running.</string>
+    <string name="overlay_service_close">Close window</string>
+    <string name="overlay_service_permission">Overlay permission was revoked and the window closed.</string>
+    <string name="overlay_service_failed">Android could not display the floating window.</string>
+    <string name="overlay_service_session_unavailable">Start a strict window session with your selected backend first.</string>
+    <string name="overlay_entrance_media_unavailable">Open SERANS-ATE first. Then return to the app you want to analyze and use the floating shortcut again.</string>
+    <string name="overlay_entrance_audio_permission">Grant microphone permission in SERANS-ATE, then use the floating shortcut to listen or show captions.</string>
+</resources>

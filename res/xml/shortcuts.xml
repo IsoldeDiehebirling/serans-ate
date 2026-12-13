@@ -1,0 +1,8 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="open_privacy_window" android:enabled="true"
+        android:icon="@drawable/ic_quiet_window" android:shortcutShortLabel="@string/open_privacy_window">
+        <intent android:action="local.seransate.action.OPEN_PRIVACY_WINDOW"
+            android:targetPackage="local.seransate"
+            android:targetClass="local.seransate.PrivacyWindowShortcutActivity" />
+    </shortcut>
+</shortcuts>
