@@ -23,10 +23,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: android-actions/setup-android@v3
-      - name: Install Android 34 and Build Tools
+      - name: Check Android SDK
         shell: pwsh
-        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$env:ANDROID_HOME) {
+            foreach ($candidate in @('C:\Android\android-sdk', "$env:LOCALAPPDATA\Android\Sdk")) {
+              if (Test-Path -LiteralPath $candidate) { $env:ANDROID_HOME = $candidate; break }
+            }
+          }
+          if (!$env:ANDROID_HOME) { throw 'ANDROID_HOME is not set and no SDK was found.' }
+          $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+          "ANDROID_HOME=$env:ANDROID_HOME" | Write-Host
+          "JAVA_HOME=$env:JAVA_HOME" | Write-Host
+          $bt = Join-Path $env:ANDROID_HOME 'build-tools/34.0.0'
+          if (!(Test-Path -LiteralPath (Join-Path $bt 'aapt2.exe'))) {
+            $sdkManager = Get-ChildItem -LiteralPath (Join-Path $env:ANDROID_HOME 'cmdline-tools') -Recurse -Filter 'sdkmanager.bat' -ErrorAction SilentlyContinue |
+              Select-Object -First 1 -ExpandProperty FullName
+            if (!$sdkManager) { throw "Missing build-tools/34.0.0 and sdkmanager.bat not found." }
+            & $sdkManager 'platforms;android-34' 'build-tools;34.0.0'
+            if ($LASTEXITCODE -ne 0) { throw "sdkmanager failed with $LASTEXITCODE" }
+          }
+          if (!(Test-Path -LiteralPath (Join-Path $bt 'apksigner.bat'))) { throw 'apksigner missing after SDK setup.' }
+          'Android SDK ready.' | Write-Host
       - name: Build, sign, verify, and hash the APKs
         shell: pwsh
         env:

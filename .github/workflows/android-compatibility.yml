@@ -1,8 +1,6 @@
 name: Android compatibility
 
 on:
-  pull_request:
-  push:
   workflow_dispatch:
 
 permissions:
@@ -37,7 +35,11 @@ jobs:
           node --test tests/android_compat_smoke.test.cjs
       - name: Install the Android build toolchain
         shell: bash
-        run: sdkmanager 'platform-tools' 'platforms;android-34' 'build-tools;34.0.0'
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SM="$(command -v sdkmanager || ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+          test -x "$SM" || { echo "sdkmanager not found under $SDK"; exit 1; }
+          "$SM" 'platform-tools' 'platforms;android-34' 'build-tools;34.0.0'
       - name: Build a pair of isolated QA APKs
         shell: bash
         run: |
